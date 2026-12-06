@@ -375,7 +375,7 @@
     ]});
 
   add({ slug: 'from-sans-to-serif', section: 'research', cat: 'news', date: '2026-11-15', read: 33, weight: 4, pin: true,
-    title: L('中英混排的字号阶梯', 'From Sans to Serif.',
+    title: L('字体审美的改变', 'From Sans to Serif.',
              'From Sans to Serif.', 'From Sans to Serif.'),
     lede:  P('From Sans to Serif.'),
     menu: true,
