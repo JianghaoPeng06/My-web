@@ -1772,6 +1772,12 @@
     /* 正文里的插图都能点开放大（顶部那张封面不算，它不在 .article__body 里） */
     zoomable($('.article__body', host));
     specDemos($('.article__body', host));      /* 正文里有 .sx 交互演示才会接上（11c） */
+    if (a.slug === 'one-letter' && !document.getElementById('nj-script')) {
+      var lab = document.createElement('script');
+      lab.id = 'nj-script';
+      lab.src = url('assets/nijiehon/letter.js?v=e93e2544');
+      document.head.appendChild(lab);
+    }
     articleToc($('.article__body', host));     /* 小标题够多才出左边的目录导航条（11d） */
 
     paintCrumbs(crumbHTML([

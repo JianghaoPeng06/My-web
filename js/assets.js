@@ -40,6 +40,7 @@ window.JP_ASSETS = {
   "research/my-philosophy-2": "assets/images/research/my-philosophy-2.jpg",
   "research/my-philosophy-3": "assets/images/research/my-philosophy-3.jpg",
   "research/my-philosophy": "assets/images/research/my-philosophy.jpg",
+  "research/one-letter": "assets/images/research/one-letter.jpg",
   "research/regrettable-2": "assets/images/research/regrettable-2.jpg",
   "research/regrettable-3": "assets/images/research/regrettable-3.jpg",
   "research/regrettable-4": "assets/images/research/regrettable-4.jpg",
