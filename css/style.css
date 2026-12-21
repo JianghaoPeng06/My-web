@@ -15,6 +15,9 @@
    ============================================================= */
 
 /* ---------- 01 令牌 ---------- */
+/* 全站英文衬线复用字体校样的可变正体和斜体。 */
+@font-face { font-family: "nijiehon Serif"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("../assets/nijiehon/nijiehon-Serif-Roman.woff2") format("woff2"); }
+@font-face { font-family: "nijiehon Serif"; font-style: italic; font-weight: 300 800; font-display: swap; src: url("../assets/nijiehon/nijiehon-Serif-Italic.woff2?v=e93e2544") format("woff2"); }
 /* 规范字体文件（2026-10-16）：Google Sans（无衬线）、Gelasio（Georgia 的同尺寸替身，只在没有 Georgia 的设备上加载）。
    取自 Google Fonts，开源 OFL 许可，放在网站自己的 assets/fonts/ 里，不依赖 Google 的服务器（大陆连不上）。
    只取拉丁 + 拉丁扩展两段：unicode-range 是 Google 原样给的，页面上没有这些字符时不会下载；中文、日文落到系统黑体。
@@ -139,19 +142,19 @@
   /* 字体 —— 设计规范 02。用来读的用衬线（正文、导语、宣言、引文），用来找和点的用无衬线（标题、导航、按钮、日期）。
      2026-10-16 起英文先用规范字体（用户：能用规范就用规范，实在没办法加载再用后备字体；iOS 和 Android 显示不一样）：
        · 无衬线：Google Sans —— 网站自带字体文件（assets/fonts/，开源 OFL），所以 iOS、Android、电脑都一样，大陆也能加载
-       · 衬线：Georgia；没有 Georgia 的设备（主要是 Android）用 Gelasio —— 和 Georgia 同尺寸的开源替身，同样自带，
+       · 衬线：nijiehon Serif 优先，后备为 Georgia；没有 Georgia 的设备（主要是 Android）用 Gelasio —— 和 Georgia 同尺寸的开源替身，同样自带，
          有 Georgia 的设备根本不会去下载它
        · 加载不到时才轮到后面的系统字体。字体文件只含拉丁 / 拉丁扩展字符，中文、日文自动落到后面的苹方 / 微软雅黑（黑体，Claude 也这样） */
   --font: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei",
           "Noto Sans SC", Arial, sans-serif;
-  --font-serif: Georgia, Gelasio, "Times New Roman", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", serif;
+  --font-serif: "nijiehon Serif", Georgia, Gelasio, "Times New Roman", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", serif;
   --font-mono: ui-monospace, "SF Mono", Consolas, monospace;   /* 只用于版本号这类数字 */
   /* 装饰衬线 · Kawoszeh（2026-10-16，用户要求加进规范）：只用在「可有可无、不影响功能」的英文句子上，
      而且**只用大字号**（宣言那一档，32px 以上）—— 谚语、哲理、宣言（现在是首页 Design Philosophy 那一句）。
-     小字试过（首屏导语、Contact Me 下面那句），笔画太细、看不出装饰感还影响阅读，已经改回 Georgia。
-     标题、正文、导语、导航、按钮、日期、任何要靠它读懂信息的地方都不能用。它没有中文，中文会落到后面的 Georgia / 黑体。
+     小字试过（首屏导语、Contact Me 下面那句），笔画太细、看不出装饰感还影响阅读，已经改用正文衬线。
+     标题、正文、导语、导航、按钮、日期、任何要靠它读懂信息的地方都不能用。它没有中文，中文会落到后面的系统黑体。
      待遇和 Google Sans 一样：网站自带、能加载就加载（首页 preload） */
-  --font-deco: "Kawoszeh", Georgia, Gelasio, "Times New Roman", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", serif;
+  --font-deco: "Kawoszeh", var(--font-serif);
   /* 「JasperPeng」字标（扉页大字、顶栏左上角）和首页大字「Design. Think. Create.」：2026-10-16 起也固定用 Google Sans（用户要求）。
      后备照旧是原来那串系统字体（Windows 上落到微软雅黑自带的英文字形，Mac 上是 SF）。 */
   --font-brand: "Google Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
@@ -247,7 +250,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .h1 { font-size: var(--fs-h1); line-height: 1.15; font-weight: 700; text-wrap: balance; }
 .h2 { font-size: var(--fs-h2); line-height: 1.2;  font-weight: 700; text-wrap: balance; }
-/* 首页「Design Philosophy」那句是宣言，不是标题：衬线 400（规范 Statement），字距按 Georgia 放回 −1.5% */
+/* 首页「Design Philosophy」那句是宣言，不是标题：衬线 400（规范 Statement），字距为 −1.5% */
 #philosophy .h2 { font-family: var(--font-serif); font-size: var(--fs-statement); font-weight: 400; letter-spacing: -.015em; }
 .h3 { font-size: var(--fs-h4); line-height: 1.3; font-weight: 600; }   /* 空状态等小标题 = 规范 H4 */
 .lede { font-family: var(--font-serif); color: var(--text-muted); font-size: var(--fs-lead); line-height: 1.6; max-width: 60ch; text-wrap: pretty; }   /* 规范：段落避免最后一行只剩一两个字 */
@@ -255,7 +258,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    字距归零 —— 它本身就是窄而高的字形，不用再收。小字（导语那种 20 来 px）试过，笔画太细、看不出装饰感还难读（用户 10-16），不用 */
 .deco, #philosophy .deco { font-family: var(--font-deco); letter-spacing: 0; font-variant-numeric: oldstyle-nums; }
 /* 装饰字体的数字用忽高忽低的「旧式数字」（Kawoszeh 自带 onum；它默认是等高数字，所以要专门打开）—— 用户 10-16：正文的数字要等高好读，
-   装饰的地方反而要这种起伏。只在 .deco 里这样，全站其他地方是 body 上的 lining-nums。Kawoszeh 加载不到时落到 Georgia，Georgia 的旧式数字也是这个味道 */
+   装饰的地方反而要这种起伏。只在 .deco 里这样，全站其他地方是 body 上的 lining-nums。Kawoszeh 加载不到时使用全站衬线字体 */
 /* 版权符号 ©（页脚、漫画页小胶囊、扉页底栏）：Google Sans 的 © 是缩小抬高的上标样式，夹在 JasperPeng 和 2026 中间像飘着（用户 10-16）。
    只给这一个符号换成 Arial —— 它的 © 和大写字母一样高，坐在基线上；Android 没有 Arial，落到 Roboto，样子一样 */
 .copy-mark { font-family: Arial, "Helvetica Neue", Roboto, sans-serif; }

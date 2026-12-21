@@ -347,7 +347,7 @@
   var TEXT_T = ['p', 'h2', 'h3', 'quote', 'ul', 'ol'];
   var COLORS = [['', '默认颜色'], ['ink', '墨色（标题色）'], ['body', '正文灰'], ['muted', '说明灰'], ['tea', '茶芽（主题色）'], ['dusk', '暮蓝'],
     ['wisteria', '藤紫（大字）'], ['jam', '莓红（大字）']];
-  var FONTS = [['', '默认字体'], ['sans', '无衬线 Google Sans'], ['serif', '衬线 Georgia'], ['mono', '等宽（数字、代码）'], ['deco', '装饰 Kawoszeh（大字）']];
+  var FONTS = [['', '默认字体'], ['sans', '无衬线 Google Sans'], ['serif', '衬线 nijiehon Serif'], ['mono', '等宽（数字、代码）'], ['deco', '装饰 Kawoszeh（大字）']];
   var BIG_ONLY = ['wisteria', 'jam'];         // 对比度只够大字：只给小标题和装饰大字
   function decoOK(t) { return t === 'p' || t === 'quote'; }
   function isBig(b) { return b.t === 'h2' || b.t === 'h3' || (b.f === 'deco' && decoOK(b.t)); }

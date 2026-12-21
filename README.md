@@ -515,7 +515,7 @@ Figma 坐标不直接翻译成 CSS。优先级链条（来自用户给的提示�
 |---|---|---|
 | 1 底色和文字 | §01 令牌换成 anthropic.com 的纸墨 | 页面 Ivory `#FAF9F5`、文字 Slate `#141413` / `#3D3D3A` / `#5E5D59`、边框墨色 10% / 20%；深色照搬 Claude App。**页脚是整块墨色**；浮层和输入框用白（`--float`） |
 | 2 品牌色 | 星蓝 `--accent` 换成茶芽 | 选中文字茶芽 50%、焦点框茶芽 500、引文竖线茶芽 400；漫画页和首页星体不动 |
-| 3 字体 | 只用系统字体；**10-16 起英文无衬线改用 Google Sans**（见下面「字体文件」） | 读的用衬线（Georgia：导语、正文、宣言、引文；没有 Georgia 的设备用 Gelasio），点的用无衬线（Google Sans）；中文一律黑体（引文不再是宋体）；版本号等宽；「JasperPeng」字标（扉页大字、顶栏左上角）保留改版前的字体 `--font-brand`（用户要求改回） |
+| 3 字体 | 只用系统字体；**10-16 起英文无衬线改用 Google Sans**（见下面「字体文件」） | 读的用衬线（导语、正文、宣言、引文优先用 nijiehon Serif），点的用无衬线（Google Sans）；中文一律黑体（引文不再是宋体）；版本号等宽；「JasperPeng」字标（扉页大字、顶栏左上角）保留改版前的字体 `--font-brand`（用户要求改回） |
 | 4 字号行距 | 照搬 Anthropic 的字阶和缩放公式 | 负字距只留给首屏大字和宣言。例外：首屏大字 10-16 改回 v3.1.1 的样子（字标字体 `--font-brand`、56→116、字距 −5.5%、行距 .92、600 粗，手机 17vw；用户：48→104 那版不协调）、列表标题 18、页脚栏目名 13、手机卡片和列表标题 16 |
 | 5 间距版面 | anthropic.com 原值 | 版心 1432、页边距 20→80（规范 32→80，手机放宽为例外）、栏间距 28→32、区块留白 88→160、文章栏 640（原 588） |
 | 6 按钮输入框 | 按钮一律**胶囊**（用户：「圆角矩形不好看，之前版本的胶囊挺好看的」，越过规范「小圆角矩形 = 动作」） | 48 / 40 / 32 高；悬停只换颜色不浮起；留言板输入框 40 / 圆角 10，焦点光圈只给正在输入的那个框 |
@@ -544,18 +544,19 @@ Figma 坐标不直接翻译成 CSS。优先级链条（来自用户给的提示�
 第二版（同一天，用户：比例再改进，不用按规范、按你的审美）：大标题放大到 56→152，占住左半边，三行往右下错开像台阶；右栏是一块最宽 460 的文字块，贴着版心右边，**底边和「Create.」对齐**（`align-items: end`），导语、两颗按钮、留言板胶囊同宽成一块矩形；两栏之间的空白由 `justify-content: space-between` 分。901–1180 宽右栏收到 380；900 以下上下叠。顶部留白 `clamp(40px, 6vw, 112px)`（球走了，靠留白托住大标题）。
 原来首屏右边的史莱姆球挪到最下面「Let's Create Something Meaningful」那一块，缩小放在文字右边（`.cta__inner` 7 : 5，球最大 320px；手机在文字下面、最大 260px）。球的样子和交互（按、拖、回弹）都没变，滚出屏幕照旧暂停。
 
-**字体文件**（2026-10-16，用户：英文无衬线优先用 Google Sans、衬线还是 Georgia，写进设计规范；iOS 和 Android 显示不一样，能用规范就用规范，实在加载不到再用后备字体）：
+**字体文件**
+- 全站英文衬线与字体校样共用 `assets/nijiehon/` 下的正体和斜体 WOFF2，字重 300–800。
 - `assets/fonts/` 里 8 个 woff2：Google Sans 正体 / 斜体、Gelasio 正体 / 斜体，各带拉丁 + 拉丁扩展两段，取自 Google Fonts，开源 OFL。**不从 Google 的服务器加载**（大陆连不上，会卡页面）
 - `style.css` 01 令牌前面的 `@font-face`：`unicode-range` 是 Google 原样给的，页面上没有这些字符就不下载；中文、日文落到系统黑体。`font-display: swap`，字体到之前先用后备字体显示
-- `--font`：`"Google Sans"` 排第一，后面是原来的系统字体做后备；`--font-serif`：`Georgia, Gelasio, …` —— 有 Georgia 的设备不会去下载 Gelasio，没有的（主要是 Android）用这个同尺寸的开源替身
+- `--font` 首选 Google Sans。`--font-serif` 的顺序为 nijiehon Serif → Georgia → Gelasio → Times New Roman，之后保留系统中文字体和通用衬线。
 - 每个页面 `<head>` 里在 style.css 后面 `preload` 了 `google-sans-latin.woff2`（35KB，每页都用），模板 `category.html` / `_article.html` 里也有，构建出来的页面自动带上
 - 「JasperPeng」字标（顶栏、扉页大字）和首页大字也改成 Google Sans（同一天用户要求；`--font-brand` 排第一的换成 `"Google Sans"`，后备照旧）。首页大字 700 粗、字距 −4.5%（Google Sans 比原来的字体松，−5.5% 会挤），扉页大字字距同样 −4.5%
-- 实测：有 Georgia 的电脑上只下载了 `google-sans-latin.woff2` 一个文件；四种字形（Google Sans 正 / 斜、Gelasio 正 / 斜）都能正常加载
-- **装饰衬线 Kawoszeh**（同一天，用户找的 Lanota 用的字体，写进设计规范 02）：作者 gluk，SIL OFL 1.1，许可全文 `assets/fonts/kawoszeh-OFL.txt`。字体带「保留字体名」，按 OFL 不能改字形，所以不裁字符，只把原版 OTF 换成 WOFF 外壳（144KB → 68KB，`assets/fonts/kawoszeh.woff`）。令牌 `--font-deco`（后备 Georgia），用类名 `.deco`。**只用于可有可无的英文大字句子**（谚语、哲理、宣言，32px 以上）：现在只有首页 Design Philosophy 那一句。首屏导语和 Contact Me 下面那句试过，小字笔画太细、看不出装饰感还难读（用户），改回 Georgia。首页 `<head>` preload 了它
+- 2026-10-16 旧版实测：有 Georgia 的电脑上只下载了 `google-sans-latin.woff2` 一个文件；四种字形（Google Sans 正 / 斜、Gelasio 正 / 斜）都能正常加载
+- **装饰衬线 Kawoszeh**（同一天，用户找的 Lanota 用的字体，写进设计规范 02）：作者 gluk，SIL OFL 1.1，许可全文 `assets/fonts/kawoszeh-OFL.txt`。字体带「保留字体名」，按 OFL 不能改字形，所以不裁字符，只把原版 OTF 换成 WOFF 外壳（144KB → 68KB，`assets/fonts/kawoszeh.woff`）。令牌 `--font-deco`（后备为 `var(--font-serif)`），用类名 `.deco`。**只用于可有可无的英文大字句子**（谚语、哲理、宣言，32px 以上）：现在只有首页 Design Philosophy 那一句。首屏导语和 Contact Me 下面那句试过，小字笔画太细、看不出装饰感还难读（用户），改回正文衬线。首页 `<head>` preload 了它
 - **版权符号 ©**（同一天，用户：用 Google Sans 不协调）：Google Sans 的 © 是缩小抬高的上标样式，夹在「JasperPeng©2026」中间像飘着。页脚（`build.ps1` 生成）和扉页底栏里把 © 包成 `<span class="copy-mark">`，只这一个符号用 Arial（Android 落到 Roboto），和大写字母一样高、坐在基线上
 - **数字一律等高**（同一天，用户：衬线体的数字忽高忽低、装饰味重、难读）：Georgia 和 Gelasio 默认是「旧式数字」（3 4 5 7 9 下沉、6 8 上冒），两种字体都自带等高的「齐线数字」（OpenType `lnum`，已逐个检查过字体文件）。
   `body` 上写了 `font-variant-numeric: lining-nums`，全站继承；Google Sans 本来就是齐线数字，不受影响。**别处写 `font-variant-numeric` 要连 `lining-nums` 一起写**（比如 `lining-nums tabular-nums`），只写一个值会把它覆盖回旧式数字。后台（jp-admin 的 app.css）也一样
-- **装饰字体例外：数字反而要忽高忽低**（同一天，用户）：装饰衬线 Kawoszeh 自带旧式数字（`onum`，它默认是等高数字），`.deco` 上专门写了 `font-variant-numeric: oldstyle-nums`，所以装饰性的英文大字句子里出现年份、数字时是起伏的写法。Kawoszeh 加载不到时落到 Georgia，Georgia 的旧式数字也是同一个味道。现在唯一的 `.deco`（首页 Design Philosophy 那句）里没有数字，看不出变化，以后用到时自动生效
+- **装饰字体例外：数字反而要忽高忽低**（同一天，用户）：装饰衬线 Kawoszeh 自带旧式数字（`onum`，它默认是等高数字），`.deco` 上专门写了 `font-variant-numeric: oldstyle-nums`，所以装饰性的英文大字句子里出现年份、数字时是起伏的写法。Kawoszeh 加载不到时使用全站衬线字体。现在唯一的 `.deco`（首页 Design Philosophy 那句）里没有数字，看不出变化，以后用到时自动生效
 ## 4. 从 Figma 实测出来的关键数据
 
 | 项目 | 值 | 来源 |

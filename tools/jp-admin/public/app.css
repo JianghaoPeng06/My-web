@@ -1,6 +1,8 @@
-/* JasperPeng 后台 —— 样式按网站的设计规范（纸墨配色、茶芽品牌色、Google Sans + Georgia） */
+/* JasperPeng 后台 —— 样式按网站的设计规范（纸墨配色、茶芽品牌色、Google Sans + nijiehon Serif） */
 @font-face { font-family: "Google Sans"; font-weight: 400 700; font-display: swap; src: url("/site/assets/fonts/google-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 
+@font-face { font-family: "nijiehon Serif"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("/site/assets/nijiehon/nijiehon-Serif-Roman.woff2") format("woff2"); }
+@font-face { font-family: "nijiehon Serif"; font-style: italic; font-weight: 300 800; font-display: swap; src: url("/site/assets/nijiehon/nijiehon-Serif-Italic.woff2?v=e93e2544") format("woff2"); }
 :root {
   --bg: #FAF9F5; --bg-2: #F0EEE6; --bg-3: #E8E6DC; --card: #FFFFFF; --oat: #E3DACC;
   --text: #141413; --text-2: #3D3D3A; --muted: #5E5D59; --faint: #87867F;
@@ -8,7 +10,7 @@
   --tea: #8F9755; --tea-btn: #6B7044; --tea-700: #545936; --tea-soft: #EDF1C8; --focus: #7C833D;
   --danger: #B5483B;
   --font: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --serif: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
+  --serif: "nijiehon Serif", Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
   --mono: ui-monospace, "SF Mono", Consolas, monospace;
   --ease: cubic-bezier(.165,.84,.44,1);
   --top: 56px;

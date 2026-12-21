@@ -1460,7 +1460,7 @@
   /* 文字块可选的颜色 c、字体 f（2026-10-16，后台「正文」里选）：只认设计规范里的几种，别的值忽略。
        c: 'ink' 墨色（标题色） | 'body' 正文灰 | 'muted' 说明灰 | 'tea' 茶芽（强调文字色） | 'dusk' 暮蓝
           | 'wisteria' 藤紫 | 'jam' 莓红 —— 这两个不够小字的对比度，只给小标题（h2 / h3）和装饰大字（f: 'deco'）
-       f: 'sans' Google Sans | 'serif' Georgia | 'mono' 等宽 | 'deco' 装饰衬线 Kawoszeh（只给段落、引用，自动放大到宣言字号）
+       f: 'sans' Google Sans | 'serif' nijiehon Serif | 'mono' 等宽 | 'deco' 装饰衬线 Kawoszeh（只给段落、引用，自动放大到宣言字号）
      例：{ t:'p', v:'…', c:'tea', f:'sans' }。样式在 style.css 的 .tc-* / .tf-* */
   var TC = { ink: 1, body: 1, muted: 1, tea: 1, dusk: 1, wisteria: 2, jam: 2 }, TF = { sans: 1, serif: 1, mono: 1, deco: 1 };
   function blockCls(b) {
