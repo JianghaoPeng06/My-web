@@ -172,7 +172,7 @@
     { code: 'ja',      label: '日本語 日本',            html: 'ja' }
   ];
   var I18N = {
-    'zh-Hans': { skip:'跳到主要内容', archive:'档案', archiveTitle:'最近更新', posterCap:'新的网页上线！', home:'主页', toHome:'回到首页', more:'查看更多', reading:'继续阅读', otherIn:'的其他文章',
+    'zh-Hans': { skip:'跳到主要内容', archive:'档案', archiveTitle:'最近更新', posterCap:'认识我们的新朋友，nijiehon Serif。', home:'主页', toHome:'回到首页', more:'查看更多', reading:'继续阅读', otherIn:'的其他文章',
       count:' 篇内容', soon:'暂未开放', search:'搜索文章、作品、角色…', noResult:'没有找到相关内容',
       bodyOriginal:'正文保持写作时的原文，未作翻译。', notFound:'没有找到这篇文章', notFoundDesc:'链接可能已经失效，或者这篇内容还没有发布。',
       charsReading:'角色相关文章', emptyTitle:'这个分类还没有内容', emptyDesc:'先去看看其他板块，或者回到首页。',
@@ -183,7 +183,7 @@
       msgTitle:'留言板', msgLede:'想说什么都可以，在这里留下你的话。', msgSoon:'留言板即将开放', msgSoonDesc:'后台还在搭建中。想说什么，可以先发邮件给我。', msgMail:'发邮件', msgFail:'留言板暂时连不上', msgFailDesc:'可能是网络问题，稍后再试；着急的话可以先发邮件给我。',
       msgNote:'注意：使用 QQ 邮箱时可显示对应头像',
       boardLimited:'（限时）' },
-    'zh-Hant': { skip:'跳到主要內容', archive:'檔案', archiveTitle:'最近更新', posterCap:'新的網站上線！', home:'首頁', toHome:'回到首頁', more:'查看更多', reading:'繼續閱讀', otherIn:'的其他文章',
+    'zh-Hant': { skip:'跳到主要內容', archive:'檔案', archiveTitle:'最近更新', posterCap:'認識我們的新朋友，nijiehon Serif。', home:'首頁', toHome:'回到首頁', more:'查看更多', reading:'繼續閱讀', otherIn:'的其他文章',
       count:' 篇內容', soon:'尚未開放', search:'搜尋文章、作品、角色…', noResult:'找不到相關內容',
       bodyOriginal:'正文保持寫作時的原文，未作翻譯。', notFound:'找不到這篇文章', notFoundDesc:'連結可能已失效，或這篇內容尚未發布。',
       charsReading:'角色相關文章', emptyTitle:'這個分類還沒有內容', emptyDesc:'先看看其他版塊，或回到首頁。',
@@ -194,7 +194,7 @@
       msgTitle:'留言板', msgLede:'想說什麼都可以，在這裡留下你的話。', msgSoon:'留言板即將開放', msgSoonDesc:'後台還在搭建中。想說什麼，可以先寄信給我。', msgMail:'寄信', msgFail:'留言板暫時連不上', msgFailDesc:'可能是網路問題，稍後再試；著急的話可以先寄信給我。',
       msgNote:'注意：使用 QQ 信箱時可顯示對應頭像',
       boardLimited:'（限時）' },
-    en: { skip:'Skip to content', archive:'Archive', archiveTitle:'Recently published', posterCap:'New website launched!', home:'Home', toHome:'Back to home', more:'View more', reading:'Keep reading', otherIn:' — more',
+    en: { skip:'Skip to content', archive:'Archive', archiveTitle:'Recently published', posterCap:'Meet our new friend, nijiehon Serif.', home:'Home', toHome:'Back to home', more:'View more', reading:'Keep reading', otherIn:' — more',
       count:' items', soon:'Coming soon', search:'Search articles, works, characters…', noResult:'No results found',
       bodyOriginal:'The article text is kept in the language it was written in, untranslated.', notFound:'Article not found', notFoundDesc:'The link may have expired, or this piece is not published yet.',
       charsReading:'Reading on the characters', emptyTitle:'Nothing here yet', emptyDesc:'Try another section, or head back home.',
@@ -205,7 +205,7 @@
       msgTitle:'Message Board', msgLede:'Say anything you like — leave a message here.', msgSoon:'The message board is opening soon', msgSoonDesc:'It’s still being set up. In the meantime, feel free to send me an email.', msgMail:'Send an email', msgFail:'Can’t reach the message board right now', msgFailDesc:'It may be a network issue — please try again later, or send me an email.',
       msgNote:'Note: comment with a QQ Mail address and your QQ avatar will be shown',
       boardLimited:' (limited)' },
-    ja: { skip:'本文へスキップ', archive:'アーカイブ', archiveTitle:'最近の更新', posterCap:'新サイトが公開されました！', home:'ホーム', toHome:'ホームへ戻る', more:'もっと見る', reading:'続けて読む', otherIn:'の他の記事',
+    ja: { skip:'本文へスキップ', archive:'アーカイブ', archiveTitle:'最近の更新', posterCap:'新しい友だち、nijiehon Serif をご紹介します。', home:'ホーム', toHome:'ホームへ戻る', more:'もっと見る', reading:'続けて読む', otherIn:'の他の記事',
       count:' 件', soon:'準備中', search:'記事・作品・キャラクターを検索…', noResult:'該当する内容が見つかりません',
       bodyOriginal:'本文は執筆時の言語のまま、翻訳していません。', notFound:'記事が見つかりません', notFoundDesc:'リンクが無効か、まだ公開されていない可能性があります。',
       charsReading:'キャラクター関連の記事', emptyTitle:'まだコンテンツがありません', emptyDesc:'他のセクションを見るか、ホームへ戻ってください。',
@@ -902,6 +902,34 @@
        开播前把静止图拿掉，否则观众会先看到完成的画面、再跳回空白从头画。
      · 没有 JS、「减少动态效果」、静止档（省流量 / 小内存）：不下载视频，一直显示静止图。
      · 浏览器不让自动播放（比如 iPhone 低电量模式）或视频加载失败：换回静止图。 */
+  // nijiehon Serif · 只在首次进入视野时播放，结束后恢复高清静帧。
+  (function nijiehonPoster() {
+    var img = $('[data-nijiehon] .poster__frame img[src="assets/images/poster.webp"]');
+    if (!img) return;
+    var narrow = matchMedia('(max-width: 640px)');
+    var desktop = img.src;
+    function still() {
+      img.removeEventListener('error', still);
+      img.removeEventListener('load', loaded);
+      img.src = narrow.matches ? 'assets/images/nijiehon-mobile.webp' : desktop;
+    }
+    function loaded() {
+      img.removeEventListener('load', loaded);
+      setTimeout(still, 4400);
+    }
+    if (narrow.matches) still();
+    if (narrow.addEventListener) narrow.addEventListener('change', still);
+    if (reduce || LITE || !window.IntersectionObserver) return;
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.intersectionRatio >= 0.35; })) return;
+      observer.disconnect();
+      img.addEventListener('error', still);
+      img.addEventListener('load', loaded);
+      img.src = narrow.matches ? 'assets/images/nijiehon-mobile-once.webp' : 'assets/images/nijiehon-once.webp';
+    }, { threshold: 0.35 });
+    observer.observe(img);
+  })();
+
   (function posterVideo() {
     var v = $('[data-poster-video]');
     if (!v || reduce || LITE) return;
